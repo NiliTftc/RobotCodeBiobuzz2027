@@ -33,18 +33,13 @@ public class TeleopCode extends NextOpMode {
         CommandGamepad gp2 = new CommandGamepad(gamepad2);
 //        starRobot.startDrive(gamepad1);
         gp2.b().onTrue(starRobot.getIntakeMechanism().RampIntake(1, 1));
-        gp2.x().onTrue(starRobot.getIntakeMechanism().TransmitionIntake(1, 1));
+        gp2.x().onTrue(starRobot.getIntakeMechanism().TransmitionIntake(1, 0.3));
         gp2.y().onTrue(starRobot.getIntakeMechanism().FullStop(0));
-
-
-
     }
 
     @Override
     public void periodic() {
         Telemetry.log("Status", "Running");
     }
-
-
 }
 

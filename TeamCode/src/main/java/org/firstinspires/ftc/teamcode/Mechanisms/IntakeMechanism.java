@@ -58,9 +58,9 @@ public class IntakeMechanism implements Mechanism {
         );
     }
 
-    public Command TransmitionIntake(double pow , double Ipow) {
+    public Command TransmitionIntake(double Tpow , double Ipow) {
         return parallel(
-                TransmitionServosMove(pow),
+                TransmitionServosMove(Tpow),
                 IntakePow(Ipow)
         );
     }
