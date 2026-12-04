@@ -10,6 +10,8 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.Data.Alliance;
+import org.firstinspires.ftc.teamcode.Data.FieldMap;
 import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 //import org.firstinspires.ftc.teamcode.Mechanisms.IntakeMechanism;
@@ -27,6 +29,7 @@ public class TeleopCode extends NextOpMode {
     double lateral = gamepad1.left_stick_x;
     double turn = gamepad1.right_stick_x;
     private Follower follower;
+    Pose targetPose;
 
     boolean hasMatchStarted = false;
     public StarRobot starRobot;
@@ -35,9 +38,17 @@ public class TeleopCode extends NextOpMode {
         this.starRobot = starRobot;
     }
 
+
     @Override
     public void disabledPeriodic(){
         follower = Constants.create(hardwareMap);
+        starRobot.alliance = FieldMap.AUTO_ALLIANCE;
+        if (starRobot.alliance == Alliance.RED) {
+            targetPose = FieldMap.RED_SCORE;
+        } else {
+            targetPose = FieldMap.BLUE_SCORE;
+
+        }
     }
 
     @Override
@@ -57,23 +68,23 @@ public class TeleopCode extends NextOpMode {
 
     @Override
     public void periodic() {
+        Pose robotPose = follower.pose(); // returns a Pose object
+        telemetry.addData("Robot X", robotPose.x());
+        telemetry.addData("Robot Y", robotPose.y());
+        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+
         DrivePowers powers = ManualDrive.fieldCentric(
                 forward,
                 lateral,
                 turn,
                 follower.pose().heading()
         );
-
         ManualDrive.driveOrHold(follower, powers);
-
-        Pose robotPose = follower.pose(); // returns a Pose object
-        telemetry.addData("Robot X", robotPose.x());
-        telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
 
         follower.manual(forward, lateral, turn);
         follower.update();
 
+        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
         Telemetry.log("Status", "Running");
     }
 }

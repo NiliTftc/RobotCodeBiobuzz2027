@@ -20,7 +20,7 @@ import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.Telemetry;
 import dev.nextftc.units.measuretypes.Angle;
 
-public class LimeLight_Turret implements Mechanism {
+public class TurretLimelightMechanism implements Mechanism {
 
     private final ElapsedTime timer = new ElapsedTime();
     double runtime = timer.seconds();
@@ -46,7 +46,7 @@ public class LimeLight_Turret implements Mechanism {
 
     private final HashMap<Integer, String> obeliskMap = new HashMap<>();
 
-    public LimeLight_Turret(Alliance alliance) {
+    public TurretLimelightMechanism(Alliance alliance) {
         this.alliance = alliance;
 
         obeliskMap.put(33, "33");
@@ -131,23 +131,33 @@ public class LimeLight_Turret implements Mechanism {
         if (resultLL.isValid()) {
             pid.setTarget(getAngle() + tx);
         } else {
-            double rpx = robotPose.x();
-            double rpy = robotPose.y();
-
-            double tpx = targetPose.x();
-            double tpy = targetPose.y();
-
-//            double cpx = targetPose.x();
-//            double cpy = robotPose.y();
-
-            double dx = tpx - rpx;
-            double dy = tpy - rpy;
+            double newTarget;
+            double rh = robotPose.heading();
+            double rx = robotPose.x();
+            double ry = robotPose.y();
+            double tx = targetPose.x();
+            double ty = targetPose.y();
+            double cx = Math.abs(tx - rx);
+            double cy = Math.abs(ty - ry);
 
 //            double distanceRpTp = Math.sqrt(Math.pow((rpx - tpx), 2) + Math.pow((rpy - tpy), 2));
 //            double distanceCpTp = Math.sqrt(Math.pow((cpx - tpx), 2) + Math.pow((cpy - tpy), 2));
-            double error = Math.toDegrees(Math.atan2(dy , dx));
+            double alpha = Math.atan2(cy, cx);
 
-            pid.setTarget(getAngle() + error);
+            if (rx < tx) {
+                if (ry < ty){
+                    newTarget = rh - alpha;
+                }else {
+                    newTarget = rh + alpha;
+                }
+            }else {
+                if (ry >= ty){
+                    newTarget = 180 - rh + alpha;
+                }else {
+                    newTarget = 180 - rh - alpha;
+                }
+            }
+            pid.setTarget(newTarget);
         }
     }
 }

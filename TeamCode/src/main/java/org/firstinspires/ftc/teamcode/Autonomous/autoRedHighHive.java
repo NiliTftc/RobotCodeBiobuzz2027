@@ -16,6 +16,9 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.Data.Alliance;
+import org.firstinspires.ftc.teamcode.Data.FieldMap;
+import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
@@ -75,6 +78,7 @@ public class autoRedHighHive extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+        FieldMap.AUTO_ALLIANCE = Alliance.RED;
 
         waitForStart();
         schedule(autoRoutine());
@@ -92,6 +96,7 @@ public class autoRedHighHive extends LinearOpMode {
                 telemetry.addData("Path number", follower.pathIndex());
             }
 
+            FieldMap.END_AUTO_POS = follower.pose();
             telemetry.update();
         }
     }
