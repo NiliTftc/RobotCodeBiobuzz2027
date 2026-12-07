@@ -18,7 +18,7 @@ public class IntakeMechanism implements Mechanism {
     NextServo RightRampServo = new NextServo("03C");
 
     public Command initialize() {
-        return instant(()-> Intake.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT));
+          return instant(()-> Intake.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT));
     }
 
 

@@ -26,7 +26,7 @@ public class TurretLimelightMechanism implements Mechanism {
     double runtime = timer.seconds();
     NextMotor turretLL = new NextMotor("3C");
     NextLimelight limelight = new NextLimelight("limelight");
-    LLResult resultLL = limelight.getLatestResult();
+    LLResult resultLL;
 
     NextDigitalSensor magnet = new NextDigitalSensor("magnet");
 
@@ -76,17 +76,12 @@ public class TurretLimelightMechanism implements Mechanism {
         double PIDPower = pid.calculateOutput(getAngle(), deltaTime);
         double safePower = Math.max(-1.0, Math.min(1.0, PIDPower));
 
-
-
-
-        Telemetry.log("deltaTime: ", deltaTime);
-        Telemetry.log("offset: ", offset);
-        Telemetry.log(" limelight status: ", limelight.getLatestResult().isValid());
-        Telemetry.log("getAngle: ", getAngle());
-        limelight.getLatestResult();
-
-
-        if (resultLL.isValid()) {
+        if (resultLL == null) {
+            hasTarget = false;
+            Telemetry.log("Limelight", "No result available");
+            Telemetry.update();
+            return;
+        } else if (resultLL.isValid()) {
             tx = resultLL.getTx();
             ty = resultLL.getTy();
             ta = resultLL.getTa();
@@ -128,7 +123,7 @@ public class TurretLimelightMechanism implements Mechanism {
 //    }
 
     public void turretAim(Pose robotPose, Pose targetPose) {
-        if (resultLL.isValid()) {
+        if (resultLL != null && resultLL.isValid()) {
             pid.setTarget(getAngle() + tx);
         } else {
             double newTarget;
