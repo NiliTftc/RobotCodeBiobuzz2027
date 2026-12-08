@@ -12,6 +12,7 @@ import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.Data.Alliance;
 import org.firstinspires.ftc.teamcode.Data.FieldMap;
+import org.firstinspires.ftc.teamcode.Data.RobotMap;
 import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 //import org.firstinspires.ftc.teamcode.Mechanisms.IntakeMechanism;
@@ -42,7 +43,7 @@ public class TeleopCode extends NextOpMode {
 
     @Override
     public void disabledPeriodic(){
-        follower = Constants.create(hardwareMap);
+//        follower = Constants.create(hardwareMap);
 //        starRobot.alliance = FieldMap.AUTO_ALLIANCE;
         if (FieldMap.AUTO_ALLIANCE == Alliance.RED) {
             targetPose = FieldMap.RED_SCORE;
@@ -56,43 +57,51 @@ public class TeleopCode extends NextOpMode {
     public void start() {
         CommandGamepad gp1 = new CommandGamepad(gamepad1);
         CommandGamepad gp2 = new CommandGamepad(gamepad2);
+        starRobot.getShooterMechanism().Shoot(0);
 
         hasMatchStarted = true;
         starRobot.init().schedule();
 
 
 //        starRobot.startDrive(gamepad1);
-        gp2.b().onTrue(starRobot.getIntakeMechanism().RampIntake(1, 1));
-        gp2.x().onTrue(starRobot.getIntakeMechanism().TransmitionIntake(1, 0.8));
-        gp2.rightBumper().onTrue(starRobot.getIntakeMechanism().IntakePow(0.7));
-        gp2.leftBumper().onTrue(starRobot.getIntakeMechanism().IntakePow(0.9));
-        gp2.y().onTrue(starRobot.getIntakeMechanism().FullStop(0));
+//        gp2.b().onTrue(starRobot.getIntakeMechanism().RampIntake(1, 1));
+//        gp2.x().onTrue(starRobot.getIntakeMechanism().TransmitionIntake(1, 0.8));
+//        gp2.rightBumper().onTrue(starRobot.getIntakeMechanism().IntakePow(0.7));
+//        gp2.leftBumper().onTrue(starRobot.getIntakeMechanism().IntakePow(0.9));
+//        gp2.y().onTrue(starRobot.getIntakeMechanism().FullStop(0));
+
+        gp2.dpadUp().onTrue(starRobot.getShooterMechanism().Shoot(RobotMap.SHOOTER_SPEED));
+        gp2.dpadRight().onTrue(starRobot.getShooterMechanism().Shoot(RobotMap.SHOOTER_SPEED_STOP));
+        gp2.dpadDown().onTrue(starRobot.getShooterMechanism().Shoot(0));
     }
 
     @Override
     public void periodic() {
+        //DRIVE
         forward = -gamepad1.left_stick_y;
         lateral = gamepad1.left_stick_x;
         turn = gamepad1.right_stick_x;
 
-        robotPose = follower.pose(); // returns a Pose object
-        telemetry.addData("Robot X", robotPose.x());
-        telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+//        DrivePowers powers = ManualDrive.fieldCentric(
+//                forward,
+//                lateral,
+//                turn,
+//                follower.pose().heading()
+//        );
+//        ManualDrive.driveOrHold(follower, powers);
 
-        DrivePowers powers = ManualDrive.fieldCentric(
-                forward,
-                lateral,
-                turn,
-                follower.pose().heading()
-        );
-        ManualDrive.driveOrHold(follower, powers);
+//        follower.update();
 
-//        follower.manual(forward, lateral, turn);
-        follower.update();
-
+        //TURRET
 //        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
-        Telemetry.log("Status", "Running");
+
+        //ROBOT POSITION ON FIELD CORDS
+//        robotPose = follower.pose(); // returns a Pose object
+    }
+
+    @Override
+    public void end() {
+        starRobot.getShooterMechanism().Shoot(0);
     }
 }
 

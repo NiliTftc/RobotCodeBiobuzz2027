@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 //import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeMechanism;
+import org.firstinspires.ftc.teamcode.Mechanisms.ShooterMechanism;
 import org.firstinspires.ftc.teamcode.Mechanisms.TurretLimelightMechanism;
 
 import java.util.Set;
@@ -21,29 +22,30 @@ import dev.nextftc.robot.drive.DriveCommands;
 
 public class StarRobot implements NextRobot {
     public Alliance alliance = FieldMap.AUTO_ALLIANCE;
-//    public void setAlliance(Alliance alliance) {
-//        this.alliance = alliance;
-//    }
     public Alliance getAlliance() {
         return alliance;
     }
 
-//    public final Drivetrain drivetrain = new Drivetrain();
+    public final ShooterMechanism shooterMechanism = new ShooterMechanism();
 
     public final IntakeMechanism intakeMechanism = new IntakeMechanism();
 //    public final TurretLimelightMechanism turretLimelightMechanism = new TurretLimelightMechanism(getAlliance());
 
     public StarRobot(){}
 
-    public IntakeMechanism getIntakeMechanism() {
-        return intakeMechanism;
+//    public IntakeMechanism getIntakeMechanism() {
+//        return intakeMechanism;
+//    }
+    public ShooterMechanism getShooterMechanism() {
+        return shooterMechanism;
     }
 //    public TurretLimelightMechanism getTurretLimelightMechanism() {
 //        return turretLimelightMechanism;
 //    }
     public Command init() {
         return parallel(
-                intakeMechanism.initialize()
+//                intakeMechanism.initialize(),
+                shooterMechanism.initialize()
 //                turretLimelightMechanism.initialize()
         );
     }
@@ -51,7 +53,7 @@ public class StarRobot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(intakeMechanism /*turretLimelightMechanism*/ /*drivetrain*/);
+        return Set.of(shooterMechanism /*intakeMechanism turretLimelightMechanism*/ /*drivetrain*/);
     }
 }
 
