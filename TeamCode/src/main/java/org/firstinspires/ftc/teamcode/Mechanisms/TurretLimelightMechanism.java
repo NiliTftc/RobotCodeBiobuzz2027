@@ -102,7 +102,7 @@ public class TurretLimelightMechanism implements Mechanism {
         offset = (turretCurrentPos * RobotMap.TURRET_GEAR_RATIO);
     }
 
-    public void FullResetEncoder() { // רץ בINIT
+    public void FullResetEncoder() { // runs in init
         infinite(()-> turretLL.setThrottle(-0.2));
         if (magnet.isTriggered()) {
             ResetEncoder();

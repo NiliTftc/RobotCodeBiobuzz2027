@@ -61,8 +61,7 @@ public class RingoPIDFController {
         previousError = 0.0;
     }
 
-    public double calculateOutput(double currentValue,
-                                  double deltaTime) {
+    public double calculateOutput(double currentValue, double deltaTime) {
 
         if (deltaTime <= 0.0 || target == 0.0) {
             reset();

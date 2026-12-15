@@ -33,9 +33,9 @@ public class StarRobot implements NextRobot {
 
     public StarRobot(){}
 
-//    public IntakeMechanism getIntakeMechanism() {
-//        return intakeMechanism;
-//    }
+    public IntakeMechanism getIntakeMechanism() {
+        return intakeMechanism;
+    }
     public ShooterMechanism getShooterMechanism() {
         return shooterMechanism;
     }
@@ -44,7 +44,7 @@ public class StarRobot implements NextRobot {
 //    }
     public Command init() {
         return parallel(
-//                intakeMechanism.initialize(),
+                intakeMechanism.initialize(),
                 shooterMechanism.initialize()
 //                turretLimelightMechanism.initialize()
         );
@@ -53,7 +53,7 @@ public class StarRobot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(shooterMechanism /*intakeMechanism turretLimelightMechanism*/ /*drivetrain*/);
+        return Set.of(shooterMechanism, intakeMechanism /*turretLimelightMechanism*/ /*drivetrain*/);
     }
 }
 

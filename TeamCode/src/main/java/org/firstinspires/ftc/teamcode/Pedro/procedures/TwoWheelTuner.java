@@ -26,10 +26,10 @@ public class TwoWheelTuner extends Procedure {
         Inputs.Field<String> imuName = setup.s("IMU HardwareMap Name").withDefault("imu");
         Inputs.Field<RevHubOrientationOnRobot.LogoFacingDirection> logoDirection =
                 setup.e("Logo Facing Direction", RevHubOrientationOnRobot.LogoFacingDirection.class)
-                        .withDefault(RevHubOrientationOnRobot.LogoFacingDirection.UP);
+                        .withDefault(RevHubOrientationOnRobot.LogoFacingDirection.FORWARD);
         Inputs.Field<RevHubOrientationOnRobot.UsbFacingDirection> usbDirection =
                 setup.e("USB Facing Direction", RevHubOrientationOnRobot.UsbFacingDirection.class)
-                        .withDefault(RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD);
+                        .withDefault(RevHubOrientationOnRobot.UsbFacingDirection.UP);
         awaitInputs(setup);
 
         Inputs resolution = inputs("Encoder Resolution Identification", "Set the exact distance you will push the robot in inches");
