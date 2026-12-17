@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.ivy.Command;
 
@@ -16,7 +17,10 @@ public class IntakeMechanism implements Mechanism {
     NextServo RightRampServo = new NextServo("01C");
 
     public Command initialize() {
-          return instant(()-> Intake.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT));
+          return sequential(
+                  instant(()-> Intake.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE)),
+                  instant(()-> Intake.setDirection(NextMotor.Direction.REVERSE))
+                  );
     }
 
 

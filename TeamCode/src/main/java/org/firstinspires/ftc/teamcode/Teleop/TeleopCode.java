@@ -34,8 +34,8 @@ public class TeleopCode extends NextOpMode {
     CommandGamepad gp1 = new CommandGamepad(gamepad1);
 
     double forward = -getGp1().leftStickY().getValue();
-    double lateral = getGp1().leftStickX().getValue();
-    double turn = getGp1().rightStickX().getValue();
+    double lateral = -getGp1().leftStickX().getValue();
+    double turn = -getGp1().rightStickX().getValue();
 
     private Follower follower;
     Pose targetPose;
@@ -88,8 +88,9 @@ public class TeleopCode extends NextOpMode {
         public Command FourBallShootPollen(double speed, double pos) {
         return sequential(
                 starRobot.getShooterMechanism().Shoot(speed),
-                starRobot.getShooterMechanism().AnglePollenPos(pos),
+//                starRobot.getShooterMechanism().AnglePollenPos(pos),
                 waitMs(2000),
+                starRobot.getShooterMechanism().ServoLaunch(1),
                 starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
         );
@@ -98,6 +99,7 @@ public class TeleopCode extends NextOpMode {
     public Command StopShootPollen(double speedStop) {
         return parallel(
                 starRobot.getShooterMechanism().Shoot(speedStop),
+                starRobot.getShooterMechanism().ServoLaunch(0),
                 starRobot.getIntakeMechanism().IntakePow(0),
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
         );
@@ -105,6 +107,7 @@ public class TeleopCode extends NextOpMode {
 
     public Command IntakeFull(double pow) {
         return sequential(
+                starRobot.getShooterMechanism().ServoLaunch(0),
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
                 starRobot.getIntakeMechanism().IntakePow(pow)
         );
@@ -134,9 +137,9 @@ public class TeleopCode extends NextOpMode {
 //                starRobot.getShooterMechanism().Shoot(0)
 //        );
 //
-//        gp1.a().onTrue(
-//                starRobot.getShooterMechanism().Shoot(1)
-//        );
+        gp1.a().onTrue(
+                starRobot.getShooterMechanism().ServoLaunch(1)
+        );
 //
 //        gp1.b().onTrue(
 //                starRobot.getIntakeMechanism().IntakePow(-1)
@@ -147,11 +150,11 @@ public class TeleopCode extends NextOpMode {
 //        );
 
         gp2.a().onTrue(IntakeFull(-1));
-//        gp2.a().onTrue(starRobot.getShooterMechanism().AnglePollenPos(0));
-//        gp2.b().onTrue(starRobot.getShooterMechanism().AnglePollenPos(1));
+//        gp2.a().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0));
+//        gp2.b().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0.3));
         gp2.x().onTrue(IntakeFull(0));
         gp2.y().onTrue(IntakeFull(1));
-        gp2.rightBumper().onTrue(FourBallShootPollen(1, 0));
+        gp2.rightBumper().onTrue(FourBallShootPollen(0.75, 0));
         gp2.leftBumper().onTrue(StopShootPollen(0.3));
     }
 
@@ -159,8 +162,8 @@ public class TeleopCode extends NextOpMode {
     public void periodic() {
         //DRIVE
         forward = -getGp1().leftStickY().getValue();
-        lateral = getGp1().leftStickX().getValue();
-        turn = getGp1().rightStickX().getValue();
+        lateral = -getGp1().leftStickX().getValue();
+        turn = -getGp1().rightStickX().getValue();
 
         //ROBOT POSITION ON FIELD CORDS
         robotPose = follower.pose(); // returns a Pose object

@@ -10,6 +10,7 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 //import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.Mechanisms.CheckMotorM;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeMechanism;
 import org.firstinspires.ftc.teamcode.Mechanisms.ShooterMechanism;
 import org.firstinspires.ftc.teamcode.Mechanisms.TurretLimelightMechanism;
@@ -29,6 +30,7 @@ public class StarRobot implements NextRobot {
     public final ShooterMechanism shooterMechanism = new ShooterMechanism();
 
     public final IntakeMechanism intakeMechanism = new IntakeMechanism();
+    public final CheckMotorM checkMotorM = new CheckMotorM();
 //    public final TurretLimelightMechanism turretLimelightMechanism = new TurretLimelightMechanism(getAlliance());
 
     public StarRobot(){}
@@ -36,6 +38,9 @@ public class StarRobot implements NextRobot {
     public IntakeMechanism getIntakeMechanism() {
         return intakeMechanism;
     }
+
+    public CheckMotorM getCheckMotorM() { return checkMotorM; }
+
     public ShooterMechanism getShooterMechanism() {
         return shooterMechanism;
     }
@@ -53,7 +58,7 @@ public class StarRobot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(shooterMechanism, intakeMechanism /*turretLimelightMechanism*/ /*drivetrain*/);
+        return Set.of(shooterMechanism, intakeMechanism, checkMotorM /*turretLimelightMechanism*/ /*drivetrain*/);
     }
 }
 

@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode.Data;
 
 public class RobotMap {
-    public static final double BLOCKER_POS_CLOSE = 0;
-    public static final double BLOCKER_POS_OPEN = 0.3;
+    public static final double BLOCKER_POS_CLOSE = 0.25;
+    public static final double BLOCKER_POS_OPEN = 0;
 
-    public static final double INTAKE_POWER = 1;
+    public static final double INTAKE_POWER = -1;
 
     public static final double TICKS_PER_REV = 28.0;
 

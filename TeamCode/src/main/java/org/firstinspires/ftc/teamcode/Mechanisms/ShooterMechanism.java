@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.Data.RingoPIDFController;
 import org.firstinspires.ftc.teamcode.Data.RobotMap;
 
+import dev.nextftc.hardware.actuators.NextCRServo;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.hardware.actuators.NextServo;
 import dev.nextftc.robot.Mechanism;
@@ -19,6 +20,7 @@ public class ShooterMechanism implements Mechanism {
             "1C",
             Units.Radians.of(2.0 * Math.PI / RobotMap.TICKS_PER_REV)
     );
+    NextCRServo launchServo = new NextCRServo("01C").reverse();
     NextServo ServoPollen = new NextServo("03C");
     NextServo ServoPollenBlock = new NextServo("04C");
 
@@ -82,5 +84,9 @@ public class ShooterMechanism implements Mechanism {
         return instant(() -> {
             ServoPollen.setPosition(pos);
         });
+    }
+
+    public Command ServoLaunch(double pow) {
+        return instant(()-> launchServo.setPower(pow));
     }
 }
