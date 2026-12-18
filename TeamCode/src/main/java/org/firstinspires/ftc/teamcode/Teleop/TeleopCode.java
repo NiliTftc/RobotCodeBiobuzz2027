@@ -137,9 +137,9 @@ public class TeleopCode extends NextOpMode {
 //                starRobot.getShooterMechanism().Shoot(0)
 //        );
 //
-        gp1.a().onTrue(
-                starRobot.getShooterMechanism().ServoLaunch(1)
-        );
+//        gp1.a().onTrue(
+//                starRobot.getShooterMechanism().ServoLaunch(1)
+//        );
 //
 //        gp1.b().onTrue(
 //                starRobot.getIntakeMechanism().IntakePow(-1)
@@ -153,9 +153,9 @@ public class TeleopCode extends NextOpMode {
 //        gp2.a().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0));
 //        gp2.b().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0.3));
         gp2.x().onTrue(IntakeFull(0));
-        gp2.y().onTrue(IntakeFull(1));
+        gp2.y().onTrue(IntakeFull(0.3));
         gp2.rightBumper().onTrue(FourBallShootPollen(0.75, 0));
-        gp2.leftBumper().onTrue(StopShootPollen(0.3));
+        gp2.leftBumper().onTrue(StopShootPollen(0.2));
     }
 
     @Override

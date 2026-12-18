@@ -11,6 +11,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -18,6 +19,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Data.Alliance;
 import org.firstinspires.ftc.teamcode.Data.FieldMap;
+import org.firstinspires.ftc.teamcode.Data.RobotMap;
 import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -26,6 +28,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class autoRedHighHive extends LinearOpMode {
 
     private Follower follower;
+    public StarRobot starRobot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -57,11 +60,40 @@ public class autoRedHighHive extends LinearOpMode {
         return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
     }
 
+    public Command FourBallShootPollen(double speed) {
+        return sequential(
+                starRobot.getShooterMechanism().Shoot(speed),
+                waitMs(2000),
+                starRobot.getShooterMechanism().ServoLaunch(1),
+                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
+        );
+    }
+
+    public Command StopShootPollen(double speedStop) {
+        return parallel(
+                starRobot.getShooterMechanism().Shoot(speedStop),
+                starRobot.getShooterMechanism().ServoLaunch(0),
+                starRobot.getIntakeMechanism().IntakePow(0),
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
+        );
+    }
+
+    public Command IntakeFull(double pow) {
+        return sequential(
+                starRobot.getShooterMechanism().ServoLaunch(0),
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getIntakeMechanism().IntakePow(pow)
+        );
+    }
+
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                waitMs(3000),// launch
+                FourBallShootPollen(0.7),
+//                waitMs(3000),// launch
                 follow(follower, path1()),
+                IntakeFull(-1),
                 waitMs(2000),// intake
                 follow(follower, path2()),
                 waitMs(3000),// launch
