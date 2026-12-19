@@ -43,6 +43,7 @@ public class TeleopCode extends NextOpMode {
     public StarRobot starRobot;
     boolean hasMatchStarted = false;
     double headingOffset = 0;
+    double shooterSpeed = 0.67;
 
     public TeleopCode(StarRobot starRobot) {
         super(starRobot, BulkReadHook.INSTANCE);
@@ -63,6 +64,24 @@ public class TeleopCode extends NextOpMode {
         );
     }
 
+    public Command AddShootSpeed() {
+        return instant(() ->
+                shooterSpeed = shooterSpeed + 0.05
+        );
+    }
+
+    public Command SubShootSpeed() {
+        return instant(() ->
+                shooterSpeed = shooterSpeed - 0.05
+        );
+    }
+
+    public Command ResetShootSpeed() {
+        return instant(() ->
+                shooterSpeed = 0.67
+        );
+    }
+
 //    public Command FourBallShootPollenPIDF(double speed) {
 //        return sequential(
 //                starRobot.getShooterMechanism().ShootPIDF(speed),
@@ -75,7 +94,6 @@ public class TeleopCode extends NextOpMode {
 //
 //        );
 //    }
-
 //    public Command StopShooting(double speedStop) {
 //        return sequential(
 //                starRobot.getShooterMechanism().ShootPIDF(speedStop),
@@ -85,10 +103,12 @@ public class TeleopCode extends NextOpMode {
 //        );
 //    }
 
-        public Command FourBallShootPollen(double speed, double pos) {
+        public Command FourBallShootPollen(double pos) {
         return sequential(
-                starRobot.getShooterMechanism().Shoot(speed),
-//                starRobot.getShooterMechanism().AnglePollenPos(pos),
+                instant(() ->
+                        starRobot.getShooterMechanism().Shoot(shooterSpeed).schedule()
+                ),
+                starRobot.getShooterMechanism().AnglePollenPos(pos),
                 waitMs(2000),
                 starRobot.getShooterMechanism().ServoLaunch(1),
                 starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
@@ -124,6 +144,7 @@ public class TeleopCode extends NextOpMode {
         } else {
             targetPose = FieldMap.BLUE_SCORE;
         }
+        resetIMU();
     }
 
     @Override
@@ -131,30 +152,41 @@ public class TeleopCode extends NextOpMode {
         starRobot.init().schedule();
         hasMatchStarted = true;
 
-        gp1.rightBumper().onTrue(resetIMU());
+//        gp1.x().onTrue(
+//                starRobot.getShooterMechanism().AnglePollenPos(0.5)
+//        );
+//
+//        gp1.a().onTrue(
+//                resetIMU()
+//        );
+//        gp2.a().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0));
+//        gp2.b().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0.3));
+//        gp1.y().onTrue(
+//                starRobot.getShooterMechanism().AnglePollenPos(0)
+//        );
 
-        gp1.x().onTrue(
-                starRobot.getShooterMechanism().AnglePollenPos(0.5)
+
+
+        gp1.rightBumper().onTrue(
+                AddShootSpeed()
+        );
+
+        gp1.leftBumper().onTrue(
+                SubShootSpeed()
         );
 
         gp1.a().onTrue(
-                starRobot.getShooterMechanism().AnglePollenPos(0.4)
+                resetIMU()
         );
 
         gp1.b().onTrue(
-                starRobot.getShooterMechanism().AnglePollenPos(0.6)
-        );
-
-        gp1.y().onTrue(
-                starRobot.getShooterMechanism().AnglePollenPos(0)
+                ResetShootSpeed()
         );
 
         gp2.a().onTrue(IntakeFull(-1));
-//        gp2.a().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0));
-//        gp2.b().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0.3));
         gp2.x().onTrue(IntakeFull(0));
         gp2.y().onTrue(IntakeFull(0.3));
-        gp2.rightBumper().onTrue(FourBallShootPollen(0.73, 0));
+        gp2.rightBumper().onTrue(FourBallShootPollen(0.57));
         gp2.leftBumper().onTrue(StopShootPollen(0.2));
     }
 
@@ -181,9 +213,7 @@ public class TeleopCode extends NextOpMode {
         //TURRET
 //        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
 
-        Telemetry.log("posX:  ", robotPose.x());
-        Telemetry.log("posX:  ", robotPose.y());
-        Telemetry.log("posX:  ", robotPose.heading());
+        Telemetry.log("ShooterSpeed:  ", shooterSpeed);
         Telemetry.update();
     }
 }

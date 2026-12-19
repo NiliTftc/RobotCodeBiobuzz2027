@@ -43,6 +43,7 @@ public class autoRedHighHiveShort extends LinearOpMode {
     public DcMotor intake;
     public CRServo servoLaunch;
     public Servo servoBlock;
+    public Servo servoAim;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -83,12 +84,13 @@ public class autoRedHighHiveShort extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                instant(()-> servoAim.setPosition(0.57)),
                 instant(()-> shooter.setPower(0.65)),
-                waitMs(1000), // launch
+                waitMs(1000),
                 instant(()-> servoLaunch.setPower(1)),
                 instant(()-> servoBlock.setPosition(0)),
                 instant(()-> intake.setPower(1)),
-                waitMs(7000),// launch
+                waitMs(7000),
                 instant(()-> shooter.setPower(0)),
                 instant(()-> intake.setPower(0)),
                 follow(follower, path1()),
@@ -109,6 +111,7 @@ public class autoRedHighHiveShort extends LinearOpMode {
         intake = hardwareMap.get(DcMotorEx.class, "0C");
         servoLaunch = hardwareMap.get(CRServo.class, "01C");
         servoBlock = hardwareMap.get(Servo.class, "04C");
+        servoAim = hardwareMap.get(Servo.class, "03C");
 
         servoLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
 
