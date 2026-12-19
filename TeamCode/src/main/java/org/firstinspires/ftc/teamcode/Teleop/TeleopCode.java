@@ -133,28 +133,28 @@ public class TeleopCode extends NextOpMode {
 
         gp1.rightBumper().onTrue(resetIMU());
 
-//        gp1.x().onTrue(
-//                starRobot.getShooterMechanism().Shoot(0)
-//        );
-//
-//        gp1.a().onTrue(
-//                starRobot.getShooterMechanism().ServoLaunch(1)
-//        );
-//
-//        gp1.b().onTrue(
-//                starRobot.getIntakeMechanism().IntakePow(-1)
-//        );
-//
-//        gp1.y().onTrue(
-//                starRobot.getIntakeMechanism().IntakePow(0)
-//        );
+        gp1.x().onTrue(
+                starRobot.getShooterMechanism().AnglePollenPos(0.5)
+        );
+
+        gp1.a().onTrue(
+                starRobot.getShooterMechanism().AnglePollenPos(0.4)
+        );
+
+        gp1.b().onTrue(
+                starRobot.getShooterMechanism().AnglePollenPos(0.6)
+        );
+
+        gp1.y().onTrue(
+                starRobot.getShooterMechanism().AnglePollenPos(0)
+        );
 
         gp2.a().onTrue(IntakeFull(-1));
 //        gp2.a().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0));
 //        gp2.b().onTrue(starRobot.getShooterMechanism().BlockerPollenPos(0.3));
         gp2.x().onTrue(IntakeFull(0));
         gp2.y().onTrue(IntakeFull(0.3));
-        gp2.rightBumper().onTrue(FourBallShootPollen(0.75, 0));
+        gp2.rightBumper().onTrue(FourBallShootPollen(0.73, 0));
         gp2.leftBumper().onTrue(StopShootPollen(0.2));
     }
 

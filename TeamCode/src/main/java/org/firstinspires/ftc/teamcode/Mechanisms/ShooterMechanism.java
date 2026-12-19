@@ -81,9 +81,7 @@ public class ShooterMechanism implements Mechanism {
     }
 
     public Command AnglePollenPos(double pos) {
-        return instant(() -> {
-            ServoPollen.setPosition(pos);
-        });
+        return instant(() -> ServoPollen.setPosition(1 - pos));
     }
 
     public Command ServoLaunch(double pow) {
