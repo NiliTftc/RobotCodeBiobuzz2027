@@ -66,13 +66,13 @@ public class TeleopCode extends NextOpMode {
 
     public Command AddShootSpeed() {
         return instant(() ->
-                shooterSpeed = shooterSpeed + 0.05
+                shooterSpeed = shooterSpeed + 0.025
         );
     }
 
     public Command SubShootSpeed() {
         return instant(() ->
-                shooterSpeed = shooterSpeed - 0.05
+                shooterSpeed = shooterSpeed - 0.025
         );
     }
 
