@@ -133,6 +133,14 @@ public class TeleopCode extends NextOpMode {
         );
     }
 
+    public Command IntakeReverse(double pow) {
+        return sequential(
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(-1),
+                starRobot.getIntakeMechanism().IntakePow(pow)
+        );
+    }
+
     public Command IntakeStop() {
         return sequential(
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
@@ -193,7 +201,7 @@ public class TeleopCode extends NextOpMode {
 
         gp2.a().onTrue(IntakeFull(-1));
         gp2.x().onTrue(IntakeStop());
-        gp2.y().onTrue(IntakeFull(0.3));
+        gp2.y().onTrue(IntakeReverse(0.5));
         gp2.rightBumper().onTrue(FourBallShootPollen(0.57));
         gp2.leftBumper().onTrue(StopShootPollen(0.2));
     }
