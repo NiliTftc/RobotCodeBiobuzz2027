@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
-@Autonomous(name = "autoRedHighHive", group = "Autonomous")
+//@Autonomous(name = "autoRedHighHive", group = "Autonomous")
 public class autoRedHighHive extends LinearOpMode {
 
     private Follower follower;

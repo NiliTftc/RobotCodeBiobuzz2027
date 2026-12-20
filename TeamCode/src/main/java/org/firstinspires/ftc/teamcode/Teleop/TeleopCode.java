@@ -43,7 +43,7 @@ public class TeleopCode extends NextOpMode {
     public StarRobot starRobot;
     boolean hasMatchStarted = false;
     double headingOffset = 0;
-    double shooterSpeed = 0.67;
+    double shooterSpeed = 0.65;
 
     public TeleopCode(StarRobot starRobot) {
         super(starRobot, BulkReadHook.INSTANCE);
@@ -78,7 +78,7 @@ public class TeleopCode extends NextOpMode {
 
     public Command ResetShootSpeed() {
         return instant(() ->
-                shooterSpeed = 0.67
+                shooterSpeed = 0.65
         );
     }
 
@@ -127,9 +127,17 @@ public class TeleopCode extends NextOpMode {
 
     public Command IntakeFull(double pow) {
         return sequential(
-                starRobot.getShooterMechanism().ServoLaunch(0),
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(0.5),
                 starRobot.getIntakeMechanism().IntakePow(pow)
+        );
+    }
+
+    public Command IntakeStop() {
+        return sequential(
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(0),
+                starRobot.getIntakeMechanism().IntakePow(0)
         );
     }
 
@@ -184,7 +192,7 @@ public class TeleopCode extends NextOpMode {
         );
 
         gp2.a().onTrue(IntakeFull(-1));
-        gp2.x().onTrue(IntakeFull(0));
+        gp2.x().onTrue(IntakeStop());
         gp2.y().onTrue(IntakeFull(0.3));
         gp2.rightBumper().onTrue(FourBallShootPollen(0.57));
         gp2.leftBumper().onTrue(StopShootPollen(0.2));

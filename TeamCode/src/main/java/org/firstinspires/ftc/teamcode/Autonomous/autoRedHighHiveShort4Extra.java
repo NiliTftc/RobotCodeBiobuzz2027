@@ -64,7 +64,7 @@ public class autoRedHighHiveShort4Extra extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 instant(()-> servoAim.setPosition(0.57)),
-                instant(()-> shooter.setPower(0.67)),
+                instant(()-> shooter.setPower(0.65)),
                 waitMs(1000),
                 instant(()-> servoLaunch.setPower(1)),
                 instant(()-> servoBlock.setPosition(0)),

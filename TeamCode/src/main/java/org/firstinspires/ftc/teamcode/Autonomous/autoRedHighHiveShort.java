@@ -33,7 +33,7 @@ import java.util.Set;
 import dev.nextftc.robot.opmode.BulkReadHook;
 
 
-@Autonomous(name = "autoRedHighHiveShort", group = "Autonomous")
+//@Autonomous(name = "autoRedHighHiveShort", group = "Autonomous")
 public class autoRedHighHiveShort extends LinearOpMode {
 
     private Follower follower;
