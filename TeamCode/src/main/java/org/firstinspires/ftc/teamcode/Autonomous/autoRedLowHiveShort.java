@@ -42,8 +42,8 @@ public class autoRedLowHiveShort extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59, 132, 270);
-    private final Pose path1 = poseFactory.of(12, 120, 0);
+    private final Pose start = poseFactory.of(61.0219, 132.3664, 270);
+    private final Pose path1 = poseFactory.of(13.7724, 117.0459, 0);
     private final Pose path1Control1 = poseFactory.of(65.908, 101.1539, 0);
 
     public Path path1() {
@@ -53,9 +53,8 @@ public class autoRedLowHiveShort extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                waitMs(15000),
                 instant(()-> servoAim.setPosition(0.57)),
-                instant(()-> shooter.setPower(0.67)),
+                instant(()-> shooter.setPower(0.65)),
                 waitMs(1000),
                 instant(()-> servoLaunch.setPower(1)),
                 instant(()-> servoBlock.setPosition(0)),

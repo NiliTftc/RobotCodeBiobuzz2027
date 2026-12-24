@@ -64,6 +64,8 @@ public class autoRedHighHiveShort4Extra extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                starRobot.getTurretLimelightMechanism().ResetEncoder(),
+                waitMs(20_000),
                 instant(()-> servoAim.setPosition(0.57)),
                 instant(()-> shooter.setPower(0.65)),
                 waitMs(1000),

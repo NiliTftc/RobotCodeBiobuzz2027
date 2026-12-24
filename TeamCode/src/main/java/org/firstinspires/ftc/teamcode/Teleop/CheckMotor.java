@@ -11,7 +11,7 @@ import dev.nextftc.robot.triggers.CommandGamepad;
 
 
 
-@NextTeleop(name = "CheckMotor")
+//@NextTeleop(name = "CheckMotor")
 public class CheckMotor extends NextOpMode {
 
     boolean hasMatchStarted = false;

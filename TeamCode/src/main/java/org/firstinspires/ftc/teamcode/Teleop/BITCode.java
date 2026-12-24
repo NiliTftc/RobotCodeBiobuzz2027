@@ -7,7 +7,7 @@ import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
 
-@NextTeleop(name = "BIT Code")
+//@NextTeleop(name = "BIT Code")
 public class BITCode extends NextOpMode {
 
     boolean hasMatchStarted = false;

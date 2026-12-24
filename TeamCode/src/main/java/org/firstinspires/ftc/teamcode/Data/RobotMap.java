@@ -1,6 +1,13 @@
 package org.firstinspires.ftc.teamcode.Data;
 
+import static dev.nextftc.units.Units.Degrees;
+
+import org.firstinspires.ftc.teamcode.Mechanisms.TurretLimelightMechanism;
+
+import dev.nextftc.units.measuretypes.Angle;
+
 public class RobotMap {
+    public static StarRobot starRobot;
     public static final double BLOCKER_POS_CLOSE = 0.25;
     public static final double BLOCKER_POS_OPEN = 0;
 
@@ -11,5 +18,8 @@ public class RobotMap {
     public static final double SHOOTER_SPEED = 1500;
     public static final double SHOOTER_SPEED_STOP = 600;
 
-    public static double TURRET_GEAR_RATIO = 360 * ( 1 / ((((1 + ((double) 46 / 17))) * ( 1 + ((double) 46 / 11))) * 28));
+
+
+    public static double TURRET_GEAR_RATIO_ = 360 * ( 1 / ((((1 + ((double) 46 / 17))) * ( 1 + ((double) 46 / 11))) * 28));
+    public static double TURRET_GEAR_RATIO = (double) ((1 + (46 / 11)) * 28) / 21 / 78 / 8.2222222;
 }

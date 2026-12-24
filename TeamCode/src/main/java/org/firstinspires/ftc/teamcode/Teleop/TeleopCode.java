@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Data.Alliance;
 import org.firstinspires.ftc.teamcode.Data.FieldMap;
 import org.firstinspires.ftc.teamcode.Data.RobotMap;
 import org.firstinspires.ftc.teamcode.Data.StarRobot;
+import org.firstinspires.ftc.teamcode.Mechanisms.TurretLimelightMechanism;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import dev.nextftc.robot.Telemetry;
@@ -63,6 +64,12 @@ public class TeleopCode extends NextOpMode {
                 headingOffset = robotPose.heading()
         );
     }
+
+//    public Command resetTurret() {
+//        return instant(() ->
+//                RobotMap.TURRET_OFFSET = (RobotMap.TURRET_CURRENT_POS * RobotMap.TURRET_GEAR_RATIO)
+//        );
+//    }
 
     public Command AddShootSpeed() {
         return instant(() ->
@@ -153,6 +160,8 @@ public class TeleopCode extends NextOpMode {
 
     @Override
     public void disabledPeriodic(){
+        Telemetry.log("INIT", "disabledPeriodic running");
+//        Telemetry.update();
         follower = Constants.create(hardwareMap);
         starRobot.alliance = FieldMap.AUTO_ALLIANCE;
         if (FieldMap.AUTO_ALLIANCE == Alliance.RED) {
@@ -160,17 +169,15 @@ public class TeleopCode extends NextOpMode {
         } else {
             targetPose = FieldMap.BLUE_SCORE;
         }
+        starRobot.init().schedule();
         resetIMU();
     }
 
     @Override
     public void start() {
-        starRobot.init().schedule();
         hasMatchStarted = true;
 
-//        gp1.x().onTrue(
-//                starRobot.getShooterMechanism().AnglePollenPos(0.5)
-//        );
+        gp1.x().onTrue(starRobot.getTurretLimelightMechanism().ResetEncoder());
 //
 //        gp1.a().onTrue(
 //                resetIMU()
@@ -227,9 +234,14 @@ public class TeleopCode extends NextOpMode {
         follower.update();
 
         //TURRET
-//        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
+        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
 
         Telemetry.log("ShooterSpeed:  ", shooterSpeed);
+        Telemetry.log("robotPoseX:  ", robotPose.x());
+        Telemetry.log("robotPoseY:  ", robotPose.y());
+        Telemetry.log("robotPoseH:  ", robotPose.heading());
+        Telemetry.log("newTarget:  ", starRobot.getTurretLimelightMechanism().newTarget);
+        Telemetry.log("getAngle:  ", starRobot.getTurretLimelightMechanism().getAngle());
         Telemetry.update();
     }
 }
