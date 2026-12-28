@@ -55,6 +55,15 @@ public class StarRobot implements NextRobot {
         );
     }
 
+    public void updateMechanisms() {
+
+        periodic();
+
+        for (Mechanism mechanism : getMechanisms()) {
+            mechanism.periodic();
+        }
+    }
+
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {

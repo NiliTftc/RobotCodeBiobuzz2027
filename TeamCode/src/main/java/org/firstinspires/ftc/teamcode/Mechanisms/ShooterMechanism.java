@@ -24,53 +24,53 @@ public class ShooterMechanism implements Mechanism {
     NextServo ServoPollen = new NextServo("03C");
     NextServo ServoPollenBlock = new NextServo("04C");
 
-//    private final ElapsedTime timer = new ElapsedTime();
+    private final ElapsedTime timer = new ElapsedTime();
 
-//    double runtime = timer.seconds();
-//    double deltaTime;
-//    double previousTime = 0;
+    double runtime = timer.seconds();
+    double deltaTime;
+    double previousTime = 0;
 
-//    AngularVelocity ShooterVelocity;
+    AngularVelocity ShooterVelocity;
 
-//    double ShooterRadians;
-//    public double ShooterVel;
+    double ShooterRadians;
+    public double ShooterVel;
 
-//    double PIDFPower;
+    double PIDFPower;
 
-//    public boolean IsShooterVelHigh = false;
+    public boolean IsShooterVelHigh = false;
 
-//    RingoPIDFController pidf = new RingoPIDFController(0.01, 0.0, 0.0001, 0.0001);
+    RingoPIDFController pidf = new RingoPIDFController(0.01, 0.0, 0.0001, 0.0001);
 
     @Override
     public void periodic() {
-//        runtime = timer.seconds();
-//        deltaTime = runtime - previousTime;
-//        previousTime = runtime;
+        runtime = timer.seconds();
+        deltaTime = runtime - previousTime;
+        previousTime = runtime;
 
-//        ShooterVelocity = ShooterPollen.getEncoderVelocity();
-//
-//        ShooterRadians = ShooterVelocity.into(Units.RadiansPerSecond);
-//
-//        ShooterVel = ShooterRadians * RobotMap.TICKS_PER_REV / (2.0 * Math.PI);
+        ShooterVelocity = ShooterPollen.getEncoderVelocity();
 
-//        PIDFPower = pidf.calculateOutput(ShooterVel, deltaTime);
-//        ShooterPollen.setThrottle(PIDFPower);
+        ShooterRadians = ShooterVelocity.into(Units.RadiansPerSecond);
+
+        ShooterVel = ShooterRadians * RobotMap.TICKS_PER_REV / (2.0 * Math.PI);
+
+        PIDFPower = pidf.calculateOutput(ShooterVel, deltaTime);
+        ShooterPollen.setThrottle(PIDFPower);
 
 
-//        Telemetry.log("PIDFPower:", PIDFPower);
-//        Telemetry.log("target:", pidf.getTarget());
-//        Telemetry.log("ShooterVel:", ShooterVel);
-//        Telemetry.log("ShooterRadians:", ShooterRadians);
-//        Telemetry.update();
+        Telemetry.log("PIDFPower:", PIDFPower);
+        Telemetry.log("target:", pidf.getTarget());
+        Telemetry.log("ShooterVel:", ShooterVel);
+        Telemetry.log("ShooterRadians:", ShooterRadians);
+        Telemetry.update();
     }
 
     public Command initialize() {
         return instant(()-> ShooterPollen.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT));
     }
 
-//    public Command ShootPIDF(double speed) {
-//        return instant(()-> pidf.setTarget(speed));
-//    }
+    public Command ShootPIDF(double speed) {
+        return instant(()-> pidf.setTarget(speed));
+    }
 
     public Command Shoot(double speed) {
         return instant(()-> ShooterPollen.setThrottle(speed));

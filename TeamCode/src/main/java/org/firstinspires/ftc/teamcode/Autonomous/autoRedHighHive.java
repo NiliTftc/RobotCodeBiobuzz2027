@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
-//@Autonomous(name = "autoRedHighHive", group = "Autonomous")
+@Autonomous(name = "autoRedHighHive", group = "Autonomous")
 public class autoRedHighHive extends LinearOpMode {
 
     private Follower follower;
@@ -90,10 +90,10 @@ public class autoRedHighHive extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                FourBallShootPollen(0.7),
-//                waitMs(3000),// launch
+//                FourBallShootPollen(0.7),
+                waitMs(3000),// launch
                 follow(follower, path1()),
-                IntakeFull(-1),
+//                IntakeFull(-1),
                 waitMs(2000),// intake
                 follow(follower, path2()),
                 waitMs(3000),// launch

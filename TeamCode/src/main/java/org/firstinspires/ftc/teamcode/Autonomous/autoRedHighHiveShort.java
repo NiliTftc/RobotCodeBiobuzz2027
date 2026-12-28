@@ -30,10 +30,11 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Set;
 
+import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.opmode.BulkReadHook;
 
 
-//@Autonomous(name = "autoRedHighHiveShort", group = "Autonomous")
+@Autonomous(name = "autoRedHighHiveShort", group = "Autonomous")
 public class autoRedHighHiveShort extends LinearOpMode {
 
     private Follower follower;
@@ -54,54 +55,40 @@ public class autoRedHighHiveShort extends LinearOpMode {
         return Paths.line(start, path1).linear(start, path1);
     }
 
-//    public Command FourBallShootPollen(double speed) {
-//        return sequential(
-//                starRobot.getShooterMechanism().Shoot(speed),
+    public Command FourBallShootPollenPIDF(double speed) {
+        return sequential(
+                starRobot.getShooterMechanism().ShootPIDF(speed)
 //                waitMs(2000),
-//                starRobot.getShooterMechanism().ServoLaunch(1),
-//                starRobot.getIntakeMechanism().IntakePow(-1),
+//                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
 //                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
-//        );
-//    }
-//
-//    public Command StopShootPollen(double speedStop) {
-//        return parallel(
-//                starRobot.getShooterMechanism().Shoot(speedStop),
-//                starRobot.getShooterMechanism().ServoLaunch(0),
-//                starRobot.getIntakeMechanism().IntakePow(0),
-//                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
-//        );
-//    }
-//
-//    public Command IntakeFull(double pow) {
-//        return sequential(
-//                starRobot.getShooterMechanism().ServoLaunch(0),
-//                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
-//                starRobot.getIntakeMechanism().IntakePow(pow)
-//        );
-//    }
+
+        );
+    }
+
+    public Command StopShootingPIDF(double speedStop) {
+        return sequential(
+                starRobot.getShooterMechanism().ShootPIDF(speedStop),
+                starRobot.getIntakeMechanism().IntakePow(0),
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
+
+        );
+    }
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                instant(()-> servoAim.setPosition(0.57)),
-                instant(()-> shooter.setPower(0.65)),
-                waitMs(1000),
-                instant(()-> servoLaunch.setPower(1)),
-                instant(()-> servoBlock.setPosition(0)),
-                instant(()-> intake.setPower(1)),
-                waitMs(7000),
-                instant(()-> shooter.setPower(0)),
-                instant(()-> intake.setPower(0)),
-                follow(follower, path1()),
-                waitMs(20_000)// extra
+                FourBallShootPollenPIDF(800)
         );
     }
+
+
+
 
     @Override
     public void runOpMode() {
         Scheduler.reset();
         starRobot = new StarRobot();
+        schedule(starRobot.init());
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
@@ -112,7 +99,6 @@ public class autoRedHighHiveShort extends LinearOpMode {
         servoLaunch = hardwareMap.get(CRServo.class, "01C");
         servoBlock = hardwareMap.get(Servo.class, "04C");
         servoAim = hardwareMap.get(Servo.class, "03C");
-
         servoLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
 
         waitForStart();
@@ -120,7 +106,10 @@ public class autoRedHighHiveShort extends LinearOpMode {
 
         while (opModeIsActive()) {
             follower.update();
+            starRobot.updateMechanisms();
             Scheduler.execute();
+
+            NextMotor.Companion.getMotorEventLoop().poll();
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
@@ -134,5 +123,6 @@ public class autoRedHighHiveShort extends LinearOpMode {
             FieldMap.END_AUTO_POS = follower.pose();
             telemetry.update();
         }
+        NextMotor.Companion.getMotorEventLoop().clear();
     }
 }

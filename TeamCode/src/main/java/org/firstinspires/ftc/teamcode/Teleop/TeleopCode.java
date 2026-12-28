@@ -89,48 +89,46 @@ public class TeleopCode extends NextOpMode {
         );
     }
 
-//    public Command FourBallShootPollenPIDF(double speed) {
-//        return sequential(
-//                starRobot.getShooterMechanism().ShootPIDF(speed),
-//                waitUntil(() ->
-//                        Math.abs(starRobot.getShooterMechanism().ShooterVel)
-//                                >= Math.abs(speed) - 400
-//                ),
+    public Command FourBallShootPollenPIDF(double speed) {
+        return sequential(
+                starRobot.getShooterMechanism().ShootPIDF(speed)
+//                waitMs(2000),
 //                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
 //                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
-//
-//        );
-//    }
-//    public Command StopShooting(double speedStop) {
-//        return sequential(
-//                starRobot.getShooterMechanism().ShootPIDF(speedStop),
-//                starRobot.getIntakeMechanism().IntakePow(0),
-//                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
-//
-//        );
-//    }
 
-        public Command FourBallShootPollen(double pos) {
-        return sequential(
-                instant(() ->
-                        starRobot.getShooterMechanism().Shoot(shooterSpeed).schedule()
-                ),
-                starRobot.getShooterMechanism().AnglePollenPos(pos),
-                waitMs(2000),
-                starRobot.getShooterMechanism().ServoLaunch(1),
-                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
-                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
         );
     }
 
-    public Command StopShootPollen(double speedStop) {
-        return parallel(
-                starRobot.getShooterMechanism().Shoot(speedStop),
-                starRobot.getShooterMechanism().ServoLaunch(0),
+    public Command StopShootingPIDF(double speedStop) {
+        return sequential(
+                starRobot.getShooterMechanism().ShootPIDF(speedStop),
                 starRobot.getIntakeMechanism().IntakePow(0),
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
+
         );
     }
+
+//        public Command FourBallShootPollen(double pos) {
+//        return sequential(
+//                instant(() ->
+//                        starRobot.getShooterMechanism().Shoot(shooterSpeed).schedule()
+//                ),
+//                starRobot.getShooterMechanism().AnglePollenPos(pos),
+//                waitMs(2000),
+//                starRobot.getShooterMechanism().ServoLaunch(1),
+//                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
+//                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
+//        );
+//    }
+//
+//    public Command StopShootPollen(double speedStop) {
+//        return parallel(
+//                starRobot.getShooterMechanism().Shoot(speedStop),
+//                starRobot.getShooterMechanism().ServoLaunch(0),
+//                starRobot.getIntakeMechanism().IntakePow(0),
+//                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
+//        );
+//    }
 
     public Command IntakeFull(double pow) {
         return sequential(
@@ -209,8 +207,9 @@ public class TeleopCode extends NextOpMode {
         gp2.a().onTrue(IntakeFull(-1));
         gp2.x().onTrue(IntakeStop());
         gp2.y().onTrue(IntakeReverse(0.5));
-        gp2.rightBumper().onTrue(FourBallShootPollen(0.57));
-        gp2.leftBumper().onTrue(StopShootPollen(0.2));
+//        gp2.rightBumper().onTrue(FourBallShootPollen(0.57));
+        gp2.rightBumper().onTrue(FourBallShootPollenPIDF(1600));
+        gp2.leftBumper().onTrue(StopShootingPIDF(800));
     }
 
     @Override
@@ -234,7 +233,7 @@ public class TeleopCode extends NextOpMode {
         follower.update();
 
         //TURRET
-        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
+//        starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
 
         Telemetry.log("ShooterSpeed:  ", shooterSpeed);
         Telemetry.log("robotPoseX:  ", robotPose.x());
@@ -242,6 +241,6 @@ public class TeleopCode extends NextOpMode {
         Telemetry.log("robotPoseH:  ", robotPose.heading());
         Telemetry.log("newTarget:  ", starRobot.getTurretLimelightMechanism().newTarget);
         Telemetry.log("getAngle:  ", starRobot.getTurretLimelightMechanism().getAngle());
-        Telemetry.update();
+//        Telemetry.update();
     }
 }
