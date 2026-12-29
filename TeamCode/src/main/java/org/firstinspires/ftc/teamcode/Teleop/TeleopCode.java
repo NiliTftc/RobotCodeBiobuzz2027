@@ -245,6 +245,6 @@ public class TeleopCode extends NextOpMode {
         Telemetry.log("getAngle:  ", starRobot.getTurretLimelightMechanism().getAngle());
         Telemetry.log("runtime:  ", starRobot.getTurretLimelightMechanism().getDeltaTime());
         Telemetry.log("safePower:  ", starRobot.getTurretLimelightMechanism().getSafePower());
-//        Telemetry.update();
+        Telemetry.update();
     }
 }

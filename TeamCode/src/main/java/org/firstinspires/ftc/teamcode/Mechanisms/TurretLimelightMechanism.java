@@ -51,14 +51,13 @@ public class TurretLimelightMechanism implements Mechanism {
 
     private boolean hasTarget = false;
 
-    private final RingoPIDController pid = new RingoPIDController(0.01, 0.001, 0.0005);
+    private final RingoPIDController pid = new RingoPIDController(0.01, 0, 0);
     // 0.005 - 0.0 - 0.0
 
-    private final HashMap<Integer, String> obeliskMap = new HashMap<>();
+//    private final HashMap<Integer, String> obeliskMap = new HashMap<>();
 
     public TurretLimelightMechanism(Alliance alliance) {
         this.alliance = alliance;
-        obeliskMap.put(36, "36");
     }
 
     public Command initialize() {
@@ -173,34 +172,33 @@ public class TurretLimelightMechanism implements Mechanism {
                 pid.setTarget(getAngle() + tx);
                 Telemetry.log("LIMELIGHT IS WORKING");
                 Telemetry.update();
+        } else {
+//          Robot position
+            double rx = robotPose.x();
+            double ry = robotPose.y();
+            double rh = robotPose.heading();
+            // Target positio
+            double tx = targetPose.x();
+            double ty = targetPose.y();
+
+            // Difference between target and robot
+            double dx = tx - rx;
+            double dy = ty - ry;
+
+            // Angle towards target in field coordinates
+            double targetAngle = Math.atan2(dy, dx);
+
+            // Angle relative to robot heading
+            double turretAngle = targetAngle - rh;
+
+            // Normalize to [-PI, PI]
+            turretAngle = Math.atan2(
+                    Math.sin(turretAngle),
+                    Math.cos(turretAngle)
+            );
+
+            newTarget = turretAngle;
+            pid.setTarget(Math.toDegrees(newTarget));
         }
-//        else {
-////          Robot position
-//            double rx = robotPose.x();
-//            double ry = robotPose.y();
-//            double rh = robotPose.heading();
-//            // Target positio
-//            double tx = targetPose.x();
-//            double ty = targetPose.y();
-//
-//            // Difference between target and robot
-//            double dx = tx - rx;
-//            double dy = ty - ry;
-//
-//            // Angle towards target in field coordinates
-//            double targetAngle = Math.atan2(dy, dx);
-//
-//            // Angle relative to robot heading
-//            double turretAngle = targetAngle - rh;
-//
-//            // Normalize to [-PI, PI]
-//            turretAngle = Math.atan2(
-//                    Math.sin(turretAngle),
-//                    Math.cos(turretAngle)
-//            );
-//
-//            newTarget = turretAngle;
-//            pid.setTarget(Math.toDegrees(newTarget));
-//        }
     }
 }
