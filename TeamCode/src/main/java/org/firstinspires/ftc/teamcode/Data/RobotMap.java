@@ -12,10 +12,11 @@ public class RobotMap {
     public static final double BLOCKER_POS_OPEN = 0;
 
     public static final double INTAKE_POWER = -1;
+    public static final double INTAKE_REVERSE_POWER = 0.5;
 
     public static final double TICKS_PER_REV = 28.0;
 
-    public static final double SHOOTER_SPEED = 1500;
+    public static final double SHOOTER_SPEED = 1100;
     public static final double SHOOTER_SPEED_STOP = 600;
 
 

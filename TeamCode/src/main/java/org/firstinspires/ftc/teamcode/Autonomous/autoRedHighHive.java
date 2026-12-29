@@ -23,6 +23,9 @@ import org.firstinspires.ftc.teamcode.Data.RobotMap;
 import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import dev.nextftc.hardware.actuators.NextMotor;
+import kotlin.jvm.internal.Lambda;
+
 
 @Autonomous(name = "autoRedHighHive", group = "Autonomous")
 public class autoRedHighHive extends LinearOpMode {
@@ -60,46 +63,73 @@ public class autoRedHighHive extends LinearOpMode {
         return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
     }
 
-    public Command FourBallShootPollen(double speed) {
+
+    public Command ShootExtra() {
         return sequential(
-                starRobot.getShooterMechanism().Shoot(speed),
-                waitMs(2000),
-                starRobot.getShooterMechanism().ServoLaunch(1),
                 starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
-                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN)
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN),
+                starRobot.getShooterMechanism().ServoLaunch(1),
+                waitMs(2000)
         );
     }
 
-    public Command StopShootPollen(double speedStop) {
-        return parallel(
-                starRobot.getShooterMechanism().Shoot(speedStop),
-                starRobot.getShooterMechanism().ServoLaunch(0),
+    public Command FourBallShootPollenPIDF(double speed) {
+        return sequential(
+                starRobot.getShooterMechanism().ShootPIDF(speed),
+                waitMs(2000),
+                ShootExtra()
+//                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
+//                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_OPEN),
+//                starRobot.getShooterMechanism().ServoLaunch(1),
+//                waitMs(2000)
+        );
+    }
+
+    public Command StopShootingPIDF(double speedStop) {
+        return sequential(
+                starRobot.getShooterMechanism().ShootPIDF(speedStop),
                 starRobot.getIntakeMechanism().IntakePow(0),
-                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(0)
         );
     }
 
     public Command IntakeFull(double pow) {
         return sequential(
-                starRobot.getShooterMechanism().ServoLaunch(0),
                 starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(-0.2),
                 starRobot.getIntakeMechanism().IntakePow(pow)
+        );
+    }
+
+    public Command IntakeReverse(double pow) {
+        return sequential(
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(-1),
+                starRobot.getIntakeMechanism().IntakePow(pow)
+        );
+    }
+
+    public Command IntakeStop() {
+        return sequential(
+                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE),
+                starRobot.getShooterMechanism().ServoLaunch(0),
+                starRobot.getIntakeMechanism().IntakePow(0)
         );
     }
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-//                FourBallShootPollen(0.7),
-                waitMs(3000),// launch
+                FourBallShootPollenPIDF(RobotMap.SHOOTER_SPEED),// launch
+                IntakeFull(RobotMap.INTAKE_POWER),// intake
                 follow(follower, path1()),
-//                IntakeFull(-1),
-                waitMs(2000),// intake
+                waitMs(3000),
                 follow(follower, path2()),
-                waitMs(3000),// launch
+                ShootExtra(),// launch
                 follow(follower, path3()),
-                waitMs(2000),// intake
-                waitMs(3000),// launch
+                ShootExtra(),// launch
+                waitMs(3000),
                 follow(follower, path4())
         );
     }
@@ -107,6 +137,8 @@ public class autoRedHighHive extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
+        starRobot = new StarRobot();
+        schedule(starRobot.init());
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
@@ -117,7 +149,10 @@ public class autoRedHighHive extends LinearOpMode {
 
         while (opModeIsActive()) {
             follower.update();
+            starRobot.updateMechanisms();
             Scheduler.execute();
+
+            NextMotor.Companion.getMotorEventLoop().poll();
 
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
@@ -131,5 +166,7 @@ public class autoRedHighHive extends LinearOpMode {
             FieldMap.END_AUTO_POS = follower.pose();
             telemetry.update();
         }
+        NextMotor.Companion.getMotorEventLoop().clear();
+
     }
 }

@@ -78,6 +78,7 @@ public class autoRedHighHiveShort extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 FourBallShootPollenPIDF(800)
+
         );
     }
 
@@ -94,12 +95,7 @@ public class autoRedHighHiveShort extends LinearOpMode {
         follower.update();
         FieldMap.AUTO_ALLIANCE = Alliance.RED;
 
-        shooter = hardwareMap.get(DcMotorEx.class, "1C");
-        intake = hardwareMap.get(DcMotorEx.class, "0C");
-        servoLaunch = hardwareMap.get(CRServo.class, "01C");
-        servoBlock = hardwareMap.get(Servo.class, "04C");
-        servoAim = hardwareMap.get(Servo.class, "03C");
-        servoLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
+
 
         waitForStart();
         schedule(autoRoutine());

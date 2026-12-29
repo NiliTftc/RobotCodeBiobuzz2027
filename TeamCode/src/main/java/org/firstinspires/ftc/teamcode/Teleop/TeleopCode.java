@@ -14,6 +14,7 @@ import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.Data.Alliance;
 import org.firstinspires.ftc.teamcode.Data.FieldMap;
+import org.firstinspires.ftc.teamcode.Data.RingoPIDController;
 import org.firstinspires.ftc.teamcode.Data.RobotMap;
 import org.firstinspires.ftc.teamcode.Data.StarRobot;
 import org.firstinspires.ftc.teamcode.Mechanisms.TurretLimelightMechanism;
@@ -154,11 +155,10 @@ public class TeleopCode extends NextOpMode {
         );
     }
 
-
-
     @Override
     public void disabledPeriodic(){
         Telemetry.log("INIT", "disabledPeriodic running");
+        Telemetry.log("getAngle:  ", starRobot.getTurretLimelightMechanism().getAngle());
 //        Telemetry.update();
         follower = Constants.create(hardwareMap);
         starRobot.alliance = FieldMap.AUTO_ALLIANCE;
@@ -168,13 +168,15 @@ public class TeleopCode extends NextOpMode {
             targetPose = FieldMap.BLUE_SCORE;
         }
         starRobot.init().schedule();
+        starRobot.updateMechanisms();
+        gp1.x().onTrue(starRobot.getTurretLimelightMechanism().ResetEncoder());
         resetIMU();
     }
 
     @Override
     public void start() {
         hasMatchStarted = true;
-
+        starRobot.getTurretLimelightMechanism().ResetEncoder();
         gp1.x().onTrue(starRobot.getTurretLimelightMechanism().ResetEncoder());
 //
 //        gp1.a().onTrue(
@@ -204,12 +206,11 @@ public class TeleopCode extends NextOpMode {
                 ResetShootSpeed()
         );
 
-        gp2.a().onTrue(IntakeFull(1));
+        gp2.a().onTrue(IntakeFull(RobotMap.INTAKE_POWER));
         gp2.x().onTrue(IntakeStop());
-        gp2.y().onTrue(IntakeReverse(0.5));
-//        gp2.rightBumper().onTrue(FourBallShootPollen(0.57));
-        gp2.rightBumper().onTrue(FourBallShootPollenPIDF(1600));
-        gp2.leftBumper().onTrue(StopShootingPIDF(800));
+        gp2.y().onTrue(IntakeReverse(RobotMap.INTAKE_REVERSE_POWER));
+        gp2.rightBumper().onTrue(FourBallShootPollenPIDF(RobotMap.SHOOTER_SPEED));
+        gp2.leftBumper().onTrue(StopShootingPIDF(RobotMap.SHOOTER_SPEED_STOP));
     }
 
     @Override
@@ -239,8 +240,11 @@ public class TeleopCode extends NextOpMode {
         Telemetry.log("robotPoseX:  ", robotPose.x());
         Telemetry.log("robotPoseY:  ", robotPose.y());
         Telemetry.log("robotPoseH:  ", robotPose.heading());
-        Telemetry.log("newTarget:  ", starRobot.getTurretLimelightMechanism().newTarget);
+
+        Telemetry.log("newTurretTarget:  ", starRobot.getTurretLimelightMechanism().getPID().getTarget());
         Telemetry.log("getAngle:  ", starRobot.getTurretLimelightMechanism().getAngle());
+        Telemetry.log("runtime:  ", starRobot.getTurretLimelightMechanism().getDeltaTime());
+        Telemetry.log("safePower:  ", starRobot.getTurretLimelightMechanism().getSafePower());
 //        Telemetry.update();
     }
 }

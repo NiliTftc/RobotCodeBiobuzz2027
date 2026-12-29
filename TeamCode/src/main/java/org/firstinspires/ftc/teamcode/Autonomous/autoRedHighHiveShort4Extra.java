@@ -119,6 +119,7 @@ public class autoRedHighHiveShort4Extra extends LinearOpMode {
             }
 
             FieldMap.END_AUTO_POS = follower.pose();
+            starRobot.getTurretLimelightMechanism().ResetEncoder();
             telemetry.update();
         }
     }

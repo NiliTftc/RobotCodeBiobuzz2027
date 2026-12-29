@@ -57,11 +57,10 @@ public class ShooterMechanism implements Mechanism {
         ShooterPollen.setThrottle(PIDFPower);
 
 
-        Telemetry.log("PIDFPower:", PIDFPower);
-        Telemetry.log("target:", pidf.getTarget());
-        Telemetry.log("ShooterVel:", ShooterVel);
-        Telemetry.log("ShooterRadians:", ShooterRadians);
-        Telemetry.update();
+//        Telemetry.log("PIDFPower:", PIDFPower);
+//        Telemetry.log("target:", pidf.getTarget());
+//        Telemetry.log("ShooterVel:", ShooterVel);
+//        Telemetry.log("ShooterRadians:", ShooterRadians);
     }
 
     public Command initialize() {
@@ -86,5 +85,9 @@ public class ShooterMechanism implements Mechanism {
 
     public Command ServoLaunch(double pow) {
         return instant(()-> launchServo.setPower(pow));
+    }
+
+    public double getShooterVel() {
+        return ShooterVel;
     }
 }
