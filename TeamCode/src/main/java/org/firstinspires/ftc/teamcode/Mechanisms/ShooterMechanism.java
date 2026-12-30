@@ -37,6 +37,8 @@ public class ShooterMechanism implements Mechanism {
 
     double PIDFPower;
 
+    double servoCurrPos;
+
     public boolean IsShooterVelHigh = false;
 
     RingoPIDFController pidf = new RingoPIDFController(0.01, 0.0, 0.0001, 0.0001);
@@ -89,5 +91,18 @@ public class ShooterMechanism implements Mechanism {
 
     public double getShooterVel() {
         return ShooterVel;
+    }
+
+    public double getServoCurrPos() {
+        return servoCurrPos;
+    }
+
+
+    public void ServoAutoMove(double distance) {
+        if (distance > 30) {
+            servoCurrPos = RobotMap.SHOOTER_SERVO_FAR;
+        } else {
+            servoCurrPos = RobotMap.SHOOTER_SERVO_CLOSE;
+        }
     }
 }

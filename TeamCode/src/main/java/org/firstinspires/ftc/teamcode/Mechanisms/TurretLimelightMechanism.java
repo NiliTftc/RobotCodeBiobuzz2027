@@ -160,15 +160,12 @@ public class TurretLimelightMechanism implements Mechanism {
 //        moveToSetDegree(getAngle() + tx);
 //    }
 
-
-
-
     public void turretAim(Pose robotPose, Pose targetPose) {
         Telemetry.log("result null?", resultLL == null);
         Telemetry.log("valid?", resultLL != null && !resultLL.getFiducialResults().isEmpty());
         Telemetry.log("tx", tx);
 
-        if (resultLL != null && !resultLL.getFiducialResults().isEmpty()) {
+        if (hasTarget) {
                 pid.setTarget(getAngle() + tx);
                 Telemetry.log("LIMELIGHT IS WORKING");
                 Telemetry.update();

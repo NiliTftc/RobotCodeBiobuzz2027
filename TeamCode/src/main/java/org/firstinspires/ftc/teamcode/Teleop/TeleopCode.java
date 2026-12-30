@@ -46,6 +46,8 @@ public class TeleopCode extends NextOpMode {
     boolean hasMatchStarted = false;
     double headingOffset = 0;
     double shooterSpeed = 0.65;
+    double distance;
+    double ServoCurrentPos;
 
     public TeleopCode(StarRobot starRobot) {
         super(starRobot, BulkReadHook.INSTANCE);
@@ -92,6 +94,7 @@ public class TeleopCode extends NextOpMode {
 
     public Command FourBallShootPollenPIDF(double speed) {
         return sequential(
+                starRobot.getShooterMechanism().AnglePollenPos(ServoCurrentPos),
                 starRobot.getShooterMechanism().ShootPIDF(speed)
 //                waitMs(2000),
 //                starRobot.getIntakeMechanism().IntakePow(RobotMap.INTAKE_POWER),
@@ -130,6 +133,8 @@ public class TeleopCode extends NextOpMode {
 //                starRobot.getShooterMechanism().BlockerPollenPos(RobotMap.BLOCKER_POS_CLOSE)
 //        );
 //    }
+
+
 
     public Command IntakeFull(double pow) {
         return sequential(
@@ -173,6 +178,8 @@ public class TeleopCode extends NextOpMode {
         resetIMU();
     }
 
+
+
     @Override
     public void start() {
         hasMatchStarted = true;
@@ -211,6 +218,9 @@ public class TeleopCode extends NextOpMode {
         gp2.y().onTrue(IntakeReverse(RobotMap.INTAKE_REVERSE_POWER));
         gp2.rightBumper().onTrue(FourBallShootPollenPIDF(RobotMap.SHOOTER_SPEED));
         gp2.leftBumper().onTrue(StopShootingPIDF(RobotMap.SHOOTER_SPEED_STOP));
+
+        gp1.x().onTrue(starRobot.getIntakeMechanism().RampServosMove(0));
+        gp1.y().onTrue(starRobot.getIntakeMechanism().RampServosMove(0.4));
     }
 
     @Override
@@ -221,7 +231,7 @@ public class TeleopCode extends NextOpMode {
         turn = -getGp1().rightStickX().getValue();
 
         //ROBOT POSITION ON FIELD CORDS
-        robotPose = follower.pose(); // returns a Pose object
+        robotPose = follower.pose();
 
         DrivePowers powers = ManualDrive.fieldCentric(
                 forward,
@@ -236,6 +246,11 @@ public class TeleopCode extends NextOpMode {
         //TURRET
         starRobot.getTurretLimelightMechanism().turretAim(robotPose, targetPose);
 
+        //SERVO AUTO MOVE
+        distance = robotPose.distance(targetPose);
+        starRobot.getShooterMechanism().ServoAutoMove(distance);
+        ServoCurrentPos = starRobot.getShooterMechanism().getServoCurrPos();
+
         Telemetry.log("ShooterSpeed:  ", shooterSpeed);
         Telemetry.log("robotPoseX:  ", robotPose.x());
         Telemetry.log("robotPoseY:  ", robotPose.y());
@@ -246,5 +261,6 @@ public class TeleopCode extends NextOpMode {
         Telemetry.log("runtime:  ", starRobot.getTurretLimelightMechanism().getDeltaTime());
         Telemetry.log("safePower:  ", starRobot.getTurretLimelightMechanism().getSafePower());
         Telemetry.update();
+
     }
 }
